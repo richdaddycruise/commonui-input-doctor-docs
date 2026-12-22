@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CommonUI &amp; Enhanced Input Doctor — Documentation Portal</title>
+<style>
+  :root { --bg:#0b1220; --panel:#131d31; --border:#24324d; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; --err:#f87171; }
+  html, body { height:auto; margin:0; padding:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.6; }
+  .layout { max-width:1200px; margin:0 auto; padding:28px 20px 64px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:24px; }
+  h1 { margin:0 0 6px; color:var(--accent); font-size:28px; }
+  h2 { color:#f8fafc; margin-top:34px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  h3 { color:var(--accent); margin-top:20px; }
+  .pill { display:inline-block; background:#1e293b; border:1px solid var(--border); border-radius:999px; padding:3px 10px; font-size:12px; margin-right:6px; color:#cbd5e1; }
+  .nav { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 22px; }
+  .nav a { color:var(--accent); text-decoration:none; background:var(--panel); border:1px solid var(--border); padding:6px 12px; border-radius:8px; font-size:13px; }
+  .nav a:hover { border-color:var(--accent); }
+  .search { width:100%; max-width:460px; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:14px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; margin-top:12px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; font-size:13px; vertical-align:top; }
+  th { background:#0f172a; color:var(--muted); text-transform:uppercase; font-size:11px; letter-spacing:.05em; }
+  .sev-Error { color:var(--err); font-weight:700; }
+  .sev-Warning { color:var(--warn); font-weight:700; }
+  .sev-Info { color:var(--accent); font-weight:700; }
+  .fix { color:var(--ok); font-weight:700; }
+  pre { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:14px; overflow-x:auto; font-size:12.5px; color:#bae6fd; }
+  code { background:#1e293b; padding:1px 5px; border-radius:4px; font-size:12.5px; color:#7dd3fc; }
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <header>
+    <h1>CommonUI &amp; Enhanced Input Doctor</h1>
+    <div>
+      <span class="pill">100% Editor-Only (Zero Runtime Footprint)</span>
+      <span class="pill">UE 5.4 – 5.9</span>
+      <span class="pill">18 Static Audit Rules</span>
+      <span class="pill">4 Undoable Auto-Fixes</span>
+      <span class="pill">Live PIE Focus &amp; Input Tracer</span>
+      <span class="pill">CI/CD SARIF 2.1.0</span>
+    </div>
+    <nav class="nav">
+      <a href="#quickstart">Quick Start</a>
+      <a href="#rules">18 Audit Rules</a>
+      <a href="#matrix">IMC &amp; Glyph Matrix</a>
+      <a href="#pietracer">Live PIE Tracer</a>
+      <a href="#cicd">CI/CD Commandlet</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <section id="quickstart">
+    <h2>Quick Start</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>1. Enable Plugin</h3>
+        <p>Enable <strong>CommonUI &amp; Enhanced Input Doctor</strong> in <em>Edit &rarr; Plugins</em> (automatically enables CommonUI &amp; EnhancedInput dependencies). Zero C++ runtime modules are added to packaged builds.</p>
+      </div>
+      <div class="card">
+        <h3>2. Open 3-Tab Studio</h3>
+        <p>Launch via <strong>Tools &rarr; CommonUI &amp; Enhanced Input Doctor</strong>, the Level Editor toolbar button, or right-click any Content Browser folder and choose <em>Audit CommonUI / Input Here</em>.</p>
+      </div>
+      <div class="card">
+        <h3>3. Configure &amp; Suppress</h3>
+        <p>Customize thresholds in <strong>Project Settings &rarr; Plugins &rarr; CommonUI &amp; Enhanced Input Doctor</strong>, or add glob rules to <code>.commonuiignore</code> at your project root.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>All 18 Static Audit Rules (CUI-001 &ndash; CUI-018)</h2>
+    <input id="ruleSearch" class="search" type="search" placeholder="Filter rules by ID, category, severity, or keyword..." oninput="filterRules()" />
+    <table id="rulesTable">
+      <thead>
+        <tr><th>Rule ID</th><th>Title</th><th>Category</th><th>Severity</th><th>Auto-Fix</th><th>What It Catches &amp; Remediation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>CUI-001</code></td><td>Missing CommonGameViewportClient in DefaultEngine.ini</td><td>ProjectConfig</td><td class="sev-Error">Error</td><td class="fix">Yes (Backup + INI)</td><td>Detects CommonActivatableWidget usage without <code>CommonGameViewportClient</code> in <code>DefaultEngine.ini</code>.</td></tr>
+        <tr><td><code>CUI-002</code></td><td>Missing CommonUIInputData or Default Click/Back Actions</td><td>ProjectConfig</td><td class="sev-Error">Error</td><td>No</td><td>Verifies <code>CommonInputSettings</code> InputData class and Default Click / Default Back actions.</td></tr>
+        <tr><td><code>CUI-003</code></td><td>Missing Per-Platform Gamepad Glyph Tables</td><td>CrossPlatform</td><td class="sev-Warning">Warning</td><td>No</td><td>Checks <code>CommonInputBaseControllerData</code> glyph tables for Xbox, PlayStation, Switch, and KBM.</td></tr>
+        <tr><td><code>CUI-004</code></td><td>CommonActivatableWidget Toggle/Back Key Deadlock</td><td>ActivatableWidget</td><td class="sev-Warning">Warning</td><td>No</td><td>Detects modal screens with no Back handler / DeactivateWidget path or conflicting ActivateWidget graphs.</td></tr>
+        <tr><td><code>CUI-005</code></td><td>CommonActivatableWidget Missing Desired Focus Target</td><td>ActivatableWidget</td><td class="sev-Error">Error</td><td>No</td><td>Flags focus-supporting activatable screens without <code>BP_GetDesiredFocusTarget</code> or native override.</td></tr>
+        <tr><td><code>CUI-006</code></td><td>Risky Manual ActivateWidget Call in Widget Graph</td><td>ActivatableWidget</td><td class="sev-Warning">Warning</td><td>No</td><td>Detects manual <code>ActivateWidget()</code> calls that fight CommonActivatableWidgetStack lifecycle.</td></tr>
+        <tr><td><code>CUI-007</code></td><td>CommonActivatableWidget InputConfig Mouse Capture Mismatch</td><td>ActivatableWidget</td><td class="sev-Warning">Warning</td><td>No</td><td>Flags Menu input mode with permanent mouse capture or Game input mode with NoCapture.</td></tr>
+        <tr><td><code>CUI-008</code></td><td>CommonButtonBase Missing Style or Non-Focusable D-Pad Trap</td><td>CommonWidgets</td><td class="sev-Warning">Warning</td><td class="fix">Yes (Undoable)</td><td>Detects missing <code>UCommonButtonStyle</code> or <code>bIsFocusable=false</code> D-pad dead ends; auto-fix enables focusability.</td></tr>
+        <tr><td><code>CUI-009</code></td><td>CommonTextBlock / CommonRichTextBlock Broken Style or Decorators</td><td>CommonWidgets</td><td class="sev-Warning">Warning</td><td>No</td><td>Flags missing <code>UCommonTextStyle</code>, missing <code>TextStyleSet</code>, or null <code>DecoratorClasses</code> entries.</td></tr>
+        <tr><td><code>CUI-010</code></td><td>Intra-IMC Same-Context Key Collision</td><td>EnhancedInput</td><td class="sev-Error">Error</td><td>No</td><td>Detects identical <code>FKey</code> mapped to multiple distinct <code>UInputAction</code>s in the same IMC (chord- and trigger-gesture aware so intentional <code>ChordAction</code> or <code>Tap</code>/<code>Hold</code> bindings do not false-positive).</td></tr>
+        <tr><td><code>CUI-011</code></td><td>Cross-IMC Key Shadowing Conflict</td><td>EnhancedInput</td><td class="sev-Warning">Warning</td><td>No</td><td>Identifies overlapping <code>FKey</code> bindings across multiple IMCs with consuming actions (disambiguated by <code>ChordAction</code> and custom <code>InputModeQueryOverride</code>).</td></tr>
+        <tr><td><code>CUI-012</code></td><td>Orphan UInputAction Never Mapped in Any IMC</td><td>EnhancedInput</td><td class="sev-Info">Info</td><td>No</td><td>Finds <code>UInputAction</code> assets under <code>/Game/</code> never referenced by any IMC or CommonUI default.</td></tr>
+        <tr><td><code>CUI-013</code></td><td>Null InputAction or Invalid FKey Entry in IMC</td><td>EnhancedInput</td><td class="sev-Error">Error</td><td class="fix">Yes (Undoable)</td><td>Finds corrupt IMC entries with null Action or <code>EKeys::Invalid</code>; auto-fix strips them cleanly.</td></tr>
+        <tr><td><code>CUI-014</code></td><td>Analog Gamepad Axis Missing DeadZone Modifier</td><td>EnhancedInput</td><td class="sev-Warning">Warning</td><td class="fix">Yes (Undoable)</td><td>Detects Axis1D/Axis2D analog stick/trigger mappings lacking <code>UInputModifierDeadZone</code>; auto-fix adds Radial DeadZone.</td></tr>
+        <tr><td><code>CUI-015</code></td><td>Legacy DefaultInput.ini Action/Axis Mappings Mixed with Enhanced Input</td><td>ProjectConfig</td><td class="sev-Warning">Warning</td><td>No</td><td>Finds legacy <code>+ActionMappings</code> / <code>+AxisMappings</code> in <code>DefaultInput.ini</code> alongside Enhanced Input.</td></tr>
+        <tr><td><code>CUI-016</code></td><td>Explicit UMG Navigation Target Missing</td><td>Navigation</td><td class="sev-Error">Error</td><td>No</td><td>Detects <code>EUINavigationRule::Explicit</code> rules pointing to deleted or renamed widgets.</td></tr>
+        <tr><td><code>CUI-017</code></td><td>Non-Localized CultureInvariant Text in PlayerMappableKeySettings</td><td>Localization</td><td class="sev-Warning">Warning</td><td>No</td><td>Flags CultureInvariant or empty <code>DisplayName</code> / <code>DisplayCategory</code> FText values.</td></tr>
+        <tr><td><code>CUI-018</code></td><td>Deep UMG Widget Nesting or Event Tick in Lightweight Widget</td><td>Performance</td><td class="sev-Warning">Warning</td><td>No</td><td>Detects WidgetTree depth &gt; 16 (configurable) or wired <code>Event Tick</code> in CommonButtonBase / HUD widgets.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="matrix">
+    <h2>IMC Key Conflict &amp; Platform Glyph Matrix</h2>
+    <p>Tab 2 builds a live searchable matrix across all <code>/Game/</code> <code>UInputMappingContext</code>, <code>UInputAction</code>, and <code>UCommonInputBaseControllerData</code> assets. Filter by <strong>Conflicts Only</strong> to immediately inspect intra-IMC collisions, cross-IMC shadowing, and broken/missing platform glyph brushes. Export standalone HTML or JSON reports for QA sign-off.</p>
+  </section>
+
+  <section id="pietracer">
+    <h2>Live PIE Focus &amp; Input Consumption Tracer</h2>
+    <p>Tab 3 automatically hooks <code>PostPIEStarted</code> and <code>EndPIE</code> to register a passive Slate <code>IInputProcessor</code> (guaranteed unregister on <code>EndPIE</code> and module shutdown). All widget references use <code>TWeakPtr</code> / <code>TWeakObjectPtr</code> with a configurable ring buffer (default 512 events). Monitor live keyboard/gamepad focus transitions, key consumption, and active <code>CommonActivatableWidget</code> input modes, then export JSON/HTML traces.</p>
+  </section>
+
+  <section id="cicd">
+    <h2>Headless CI/CD Commandlet (GitHub Actions &amp; Jenkins)</h2>
+    <p>Run <code>CommonUIAudit</code> headlessly with deterministic exit codes: <code>0</code> (pass), <code>1</code> (threshold breached), <code>2</code> (export/argument error). Supports <code>-Path=/Game</code> (or <code>-Scope=/Game</code>), <code>-Profile=Default|Strict|ErrorsOnly</code>, and <code>-FailOn=Error|Warning|None</code>. Relative output paths resolve automatically against <code>ProjectDir</code>, and SARIF 2.1.0 output uses clean relative <code>Content/...</code> URIs compatible with GitHub Code Scanning.</p>
+    <h3>GitHub Actions Workflow</h3>
+<pre>name: CommonUI &amp; Enhanced Input Audit
+on: [push, pull_request]
+jobs:
+  commonui-audit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run CommonUIAudit Commandlet
+        shell: pwsh
+        run: |
+          &amp; "$env:UE_ROOT\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" `
+            "$env:GITHUB_WORKSPACE\MyGame.uproject" `
+            -run=CommonUIAudit -Profile=Strict -Path=/Game -FailOn=Error -unattended -nop4 -nosplash -NullRHI `
+            -ExportHtml="Saved/Audit/report.html" `
+            -ExportJson="Saved/Audit/report.json" `
+            -ExportSarif="Saved/Audit/report.sarif" `
+            -ExportMatrixJson="Saved/Audit/matrix.json"
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: Saved/Audit/report.sarif</pre>
+    <h3>Jenkins Declarative Pipeline</h3>
+<pre>pipeline {
+  agent { label 'ue5-windows' }
+  stages {
+    stage('CommonUI &amp; Input Audit') {
+      steps {
+        bat '''
+          "%UE_ROOT%\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe" ^
+            "%WORKSPACE%\\MyGame.uproject" -run=CommonUIAudit -FailOn=Error ^
+            -unattended -nop4 -nosplash -NullRHI ^
+            -ExportHtml="%WORKSPACE%\\Saved\\Audit\\report.html" ^
+            -ExportSarif="%WORKSPACE%\\Saved\\Audit\\report.sarif"
+        '''
+      }
+    }
+  }
+}</pre>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <p><strong>Does this plugin add any runtime code or memory overhead to packaged builds?</strong><br>No. Both modules are strictly <code>Type: "Editor"</code> — zero runtime code is compiled or shipped in game builds.</p>
+    <p><strong>Are Auto-Fixes undoable and Source Control safe?</strong><br>Yes. Asset fixes (<code>CUI-008</code>, <code>CUI-013</code>, <code>CUI-014</code>) run inside <code>FScopedTransaction</code> with read-only / Source Control checkout guards. <code>CUI-001</code> creates a <code>.cuid.bak</code> backup before updating <code>DefaultEngine.ini</code>.</p>
+    <p><strong>How do I suppress false positives in prototypes or debug folders?</strong><br>Create a <code>.commonuiignore</code> file in your project root using glob rules like <code>/Game/Debug/*</code> or rule-specific exclusions like <code>CUI-012:/Game/Prototypes/*</code>, or right-click any row in Tab 1.</p>
+  </section>
+</div>
+<script>
+function filterRules() {
+  var q = document.getElementById('ruleSearch').value.toLowerCase();
+  var rows = document.querySelectorAll('#rulesTable tbody tr');
+  for (var i = 0; i < rows.length; i++) {
+    rows[i].style.display = rows[i].innerText.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+  }
+}
+</script>
+</body>
+</html>
